@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friends Forever — Our Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: #14120F;
+      color: #F4EFE4;
+      font-family:'Space Grotesk', sans-serif;
+      overflow-x:hidden;
+    }
+    :root {
+      --bg: #14120F;
+      --bg-raised: #1E1B16;
+      --paper: #221E18;
+      --ink: #F4EFE4;
+      --ink-soft: #A79E8C;
+      --amber: #FFB84D;
+      --pink: #FF5D8F;
+      --lime: #C6F24E;
+      --line: rgba(244,239,228,0.12);
+      --grad: linear-gradient(120deg, #FFB84D, #FF5D8F);
+    }
+    .wrap { max-width:1180px; margin:0 auto; padding:0 28px; }
+    .mono { font-family:'JetBrains Mono', monospace; letter-spacing:0.08em; text-transform:uppercase; font-size:0.72rem; }
+    section { padding: 100px 0; position:relative; }
+    .sec-head { display:flex; align-items:baseline; gap:18px; margin-bottom:56px; flex-wrap:wrap; }
+    .sec-head .tag { color:var(--amber); }
+    .sec-head h2 { font-family:'Anton', sans-serif; text-transform:uppercase; font-size:clamp(2rem,5vw,3.2rem); letter-spacing:-0.01em; }
+    .sec-head .rule { flex:1; height:1px; background:var(--line); min-width:60px; }
+
+    /* NAV */
+    nav {
+      position:sticky; top:0; z-index:40;
+      background:rgba(20,18,15,0.82); backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    nav .wrap { display:flex; align-items:center; justify-content:space-between; padding:18px 28px; }
+    .brand { font-family:'Anton', sans-serif; font-size:1.15rem; letter-spacing:0.02em; }
+    .brand span { color:var(--amber); }
+    nav ul { list-style:none; display:flex; gap:28px; }
+    nav a { color:var(--ink-soft); text-decoration:none; font-family:'JetBrains Mono', monospace; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; transition:color .2s; }
+    nav a:hover { color:var(--amber); }
+    @media (max-width:640px){ nav ul { gap:16px; } nav ul li:nth-child(3){ display:none; } }
+
+    /* HERO */
+    .hero {
+      min-height:88vh; display:flex; flex-direction:column; justify-content:center;
+      padding:80px 0 60px;
+      background: radial-gradient(circle at 15% 20%, rgba(255,184,77,0.10), transparent 45%), radial-gradient(circle at 85% 75%, rgba(255,93,143,0.10), transparent 45%);
+    }
+    .hero-eyebrow { color:var(--lime); display:flex; align-items:center; gap:10px; }
+    .hero-eyebrow::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 10px var(--lime); }
+    h1 { font-family:'Anton', sans-serif; font-weight:400; text-transform:uppercase; font-size:clamp(3.2rem,10vw,8rem); line-height:0.88; margin-top:18px; letter-spacing:-0.01em; }
+    h1 .grad { background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .hero-sub { margin-top:26px; max-width:480px; color:var(--ink-soft); font-size:1.05rem; line-height:1.6; }
+    .hero-meta { margin-top:44px; display:flex; gap:32px; flex-wrap:wrap; }
+    .hero-meta div { border-left:2px solid var(--amber); padding-left:14px; }
+    .hero-meta .num { font-family:'Anton', sans-serif; font-size:1.8rem; }
+    .hero-meta .lbl { color:var(--ink-soft); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; font-family:'JetBrains Mono',monospace; }
+
+    /* CREW GRID */
+    .crew-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap:4px; }
+    .crew-card { position:relative; aspect-ratio:3/4; overflow:hidden; background:var(--bg-raised); cursor:default; }
+    .crew-card img { width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(0.15) contrast(1.15) brightness(0.85); transition:transform .5s cubic-bezier(.16,1,.3,1), filter .5s; }
+    .crew-card::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(20,18,15,0.92) 0%, rgba(20,18,15,0.15) 45%, rgba(255,184,77,0.08) 100%); }
+    .crew-card:hover img { transform:scale(1.06); filter:grayscale(0) contrast(1.05) brightness(1); }
+    .crew-info { position:absolute; left:0; right:0; bottom:0; padding:20px 18px; z-index:2; }
+    .crew-num { font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--amber); letter-spacing:0.1em; }
+    .crew-name { font-family:'Anton', sans-serif; text-transform:uppercase; font-size:1.5rem; line-height:1; margin-top:4px; }
+    .crew-role { color:var(--ink-soft); font-size:0.85rem; margin-top:2px; }
+
+    /* MOMENTS — special photo variant */
+    .moments-list { display:flex; flex-direction:column; gap:4px; }
+    .stub {
+      display:grid;
+      grid-template-columns: 110px 1fr 130px;
+      background:var(--paper);
+      border:1px solid var(--line);
+      position:relative;
+      transition:background .25s, border-color .25s;
+      align-items:center;
+    }
+    .stub:hover { background:var(--bg-raised); border-color:rgba(255,184,77,0.35); }
+    .stub-date {
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:26px 12px;
+      border-right:1px dashed var(--line);
+      text-align:center;
+      position:relative;
+    }
+    .stub-date .n { font-family:'Anton', sans-serif; font-size:1.7rem; color:var(--amber); line-height:1; }
+    .stub-date .m { font-family:'JetBrains Mono', monospace; font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px; }
+    .stub-body { padding:26px 28px; }
+    .stub-title { font-family:'Anton', sans-serif; text-transform:uppercase; font-size:1.35rem; letter-spacing:0.01em; }
+    .stub-text { margin-top:8px; color:var(--ink-soft); font-size:0.95rem; line-height:1.65; max-width:560px; }
+    .stub-tag { display:inline-block; margin-top:12px; font-family:'JetBrains Mono', monospace; font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--pink); border:1px solid rgba(255,93,143,0.35); padding:3px 9px; border-radius:20px; }
+
+    /* special moment photo */
+    .stub-photo {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      border-radius:0 4px 4px 0;
+      background:var(--bg-raised);
+      min-height:100px;
+      max-height:160px;
+      filter:contrast(1.05) brightness(0.9);
+      transition:filter .3s, transform .3s;
+    }
+    .stub:hover .stub-photo {
+      filter:contrast(1.1) brightness(1);
+      transform:scale(1.02);
+    }
+    .stub-photo-wrap {
+      overflow:hidden;
+      border-left:1px solid var(--line);
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:var(--bg-raised);
+      border-radius:0 4px 4px 0;
+    }
+    @media (max-width:720px) {
+      .stub { grid-template-columns: 1fr; }
+      .stub-date { border-right:0; border-bottom:1px dashed var(--line); flex-direction:row; padding:16px 20px; gap:16px; }
+      .stub-date .n { font-size:1.3rem; }
+      .stub-date .m { margin-top:0; }
+      .stub-photo-wrap { border-left:0; border-top:1px solid var(--line); max-height:120px; }
+      .stub-photo { border-radius:0 0 4px 4px; }
+    }
+
+    /* QUOTE */
+    .quote-band { text-align:center; padding:120px 0; }
+    .quote-mark { font-family:'Anton', sans-serif; font-size:6rem; color:rgba(255,184,77,0.25); line-height:0.5; }
+    blockquote { font-family:'Anton', sans-serif; text-transform:uppercase; font-size:clamp(1.6rem,4.2vw,3rem); max-width:900px; margin:0 auto; line-height:1.15; }
+    blockquote .grad { background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .quote-band cite { display:block; margin-top:22px; font-style:normal; font-family:'JetBrains Mono', monospace; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft); }
+
+    /* FOOTER */
+    footer { border-top:1px solid var(--line); padding:50px 0 40px; }
+    footer .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+    footer .mono { color:var(--ink-soft); }
+    .footer-brand { font-family:'Anton', sans-serif; text-transform:uppercase; letter-spacing:0.02em; }
+    .footer-brand span { color:var(--pink); }
+
+    /* rise animation */
+    .rise { animation:rise .9s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes rise { from{opacity:0; transform:translateY(28px);} to{opacity:1; transform:translateY(0);} }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <div class="brand">FRIENDS<span>·</span>FOREVER</div>
+    <ul>
+      <li><a href="#crew">Crew</a></li>
+      <li><a href="#moments">Moments</a></li>
+      <li><a href="#quote">Est.</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="mono hero-eyebrow">the archive of us</p>
+    <h1 class="rise">Friends<br>For<span class="grad">ever</span></h1>
+    <p class="hero-sub rise">Every late night, road trip, and terrible photo booth strip — filed, dated, and kept for good.</p>
+    <div class="hero-meta rise">
+      <div><div class="num">5</div><div class="lbl">Crew members</div></div>
+      <div><div class="num">6+</div><div class="lbl">Years running</div></div>
+      <div><div class="num">∞</div><div class="lbl">Inside jokes</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="crew">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono tag">01 — cast</span>
+      <h2>The Crew</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="crew-grid">
+      <div class="crew-card rise" tabindex="0">
+        <img src="Shree.jpg" alt="Shree">
+        <div class="crew-info"><p class="crew-num">01</p><p class="crew-name">Shree<p class="crew-role">The Planner</p></div>
+      </div>
+      <div class="crew-card rise" tabindex="0">
+        <img src="Koyel.jpg" alt="Koyel">
+        <div class="crew-info"><p class="crew-num">02</p><p class="crew-name">Koyel</p><p class="crew-role">The Listener</p></div>
+      </div>
+      <div class="crew-card rise" tabindex="0">
+        <img src="Titisha.jpg" alt="Titisha">
+        <div class="crew-info"><p class="crew-num">03</p><p class="crew-name">Titisha</p><p class="crew-role">The Adventurer</p></div>
+      </div>
+      <div class="crew-card rise" tabindex="0">
+        <img src="Shreyasi.jpg" alt="Shreyasi">
+        <div class="crew-info"><p class="crew-num">04</p><p class="crew-name">Shreyasi</p><p class="crew-role">The Entertainer</p></div>
+      </div>
+      <div class="crew-card rise" tabindex="0">
+        <img src="Shreya.jpg" alt="Shreya">
+        <div class="crew-info"><p class="crew-num">05</p><p class="crew-name">Shreya</p><p class="crew-role">The Supporter</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOMENTS with SPECIAL PHOTOS -->
+<section id="moments">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono tag">02 — log</span>
+      <h2>Moments We Keep</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="moments-list">
+
+      <!-- moment 1 -->
+      <div class="stub rise">
+        <div class="stub-date"><span class="n">14</span><span class="m">Sep · Y1</span></div>
+        <div class="stub-body">
+          <h3 class="stub-title">The Day We Met</h3>
+          <p class="stub-text">Stuck at the same rained-out bus stop, we started talking to kill time and didn't stop for three hours.</p>
+          <span class="stub-tag">Origin story</span>
+        </div>
+        <div class="stub-photo-wrap">
+          <img class="stub-photo" src="Friends 10.jpg" alt="rainy bus stop">
+        </div>
+      </div>
+
+      <!-- moment 2 -->
+      <div class="stub rise">
+        <div class="stub-date"><span class="n">02</span><span class="m">Jul · Y2</span></div>
+        <div class="stub-body">
+          <h3 class="stub-title">The College Program</h3>
+          <p class="stub-text">A day filled with performence,laughter and unforgettable memorys that we'll always cherish.</p>
+          <span class="stub-tag">Classic</span>
+        </div>
+        <div class="stub-photo-wrap">
+          <img class="stub-photo" src="Friends 3.jpg" alt="Program">
+        </div>
+      </div>
+
+      <!-- moment 3 -->
+      <div class="stub rise">
+        <div class="stub-date"><span class="n">23</span><span class="m">Jan · Y3</span></div>
+        <div class="stub-body">
+          <h3 class="stub-title">Festive Memories</h3>
+          <p class="stub-text">Every festival becomes more joyful when celebrated with true friends by your side.</p>
+          <span class="stub-tag">Festival</span>
+        </div>
+        <div class="stub-photo-wrap">
+          <img class="stub-photo" src="Friends 7.jpg" alt="Festival">
+        </div>
+      </div>
+
+      <!-- moment 4 -->
+      <div class="stub rise">
+        <div class="stub-date"><span class="n">08</span><span class="m">Apr · Y4</span></div>
+        <div class="stub-body">
+          <h3 class="stub-title">Friend Outing</h3>
+          <p class="stub-text">Good Food,great company,and unforgettable made this day truly special.</p>
+          <span class="stub-tag">Outing</span>
+        </div>
+        <div class="stub-photo-wrap">
+          <img class="stub-photo" src="Friends 9.jpg" alt="Outing">
+        </div>
+      </div>
+
+      <!-- moment 5 -->
+      <div class="stub rise">
+        <div class="stub-date"><span class="n">—</span><span class="m">Ongoing</span></div>
+        <div class="stub-body">
+          <h3 class="stub-title">College Time</h3>
+          <p class="stub-text">Assignments,laughter.selfies,and endless conversations made our ollege life unforgettable.</p>
+          <span class="stub-tag">Best Friend</span>
+        </div>
+        <div class="stub-photo-wrap">
+          <img class="stub-photo" src="Friends 8.jpg" alt="group photos">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="quote" class="quote-band">
+  <div class="wrap">
+    <div class="quote-mark">"</div>
+    <blockquote>A friend is someone who knows the <span class="grad">song in your heart</span> and can sing it back when you forget the words.</blockquote>
+    <cite>— unknown, but we believe it</cite>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-brand">FRIENDS <span>FOREVER</span></div>
+    <p class="mono">made with way too many photos</p>
+  </div>
+</footer>
+</body>
+</html>
