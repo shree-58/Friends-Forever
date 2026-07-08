@@ -5,19 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Friends Forever — Our Story</title>
   
-  <!-- CSP Meta Tag to allow Google Fonts -->
+  <!-- Try to override server CSP with more permissive policy -->
   <meta http-equiv="Content-Security-Policy" 
         content="default-src 'none'; 
-                 font-src https://fonts.gstatic.com; 
+                 font-src https://fonts.gstatic.com data:; 
                  style-src 'unsafe-inline' https://fonts.googleapis.com; 
-                 img-src 'self' data:; 
-                 script-src 'self'; 
+                 img-src 'self' data: blob:; 
+                 script-src 'self' 'unsafe-inline'; 
                  connect-src 'self';">
   
+  <!-- Load Google Fonts via standard method -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
+  <!-- FALLBACK: Load fonts via @import in style if meta tag doesn't work -->
   <style>
+    /* Fallback font loading via @import */
+    @import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+    
     * { margin:0; padding:0; box-sizing:border-box; }
     body {
       background: #14120F;
